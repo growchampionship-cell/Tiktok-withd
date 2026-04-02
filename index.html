@@ -1,0 +1,99 @@
+import React, { useState } from 'react';
+
+const LiveRewards = () => {
+  const [isWithdrawing, setIsWithdrawing] = useState(false);
+  const [friendUsername, setFriendUsername] = useState('');
+  const [amount, setAmount] = useState('3.51');
+
+  const handleWithdrawClick = () => {
+    setIsWithdrawing(true);
+  };
+
+  const executeTransfer = () => {
+    alert(`Successfully sent $${amount} to ${friendUsername}`);
+    setIsWithdrawing(false);
+  };
+
+  return (
+    <div style={{ maxWidth: '400px', margin: 'auto', fontFamily: 'sans-serif', padding: '20px' }}>
+      {!isWithdrawing ? (
+        /* Main View (The screen in your image) */
+        <div className="main-view">
+          <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+            <p>Total balance</p>
+            <h1 style={{ fontSize: '48px', margin: '10px 0' }}>$ 3.51</h1>
+            <p style={{ color: '#888' }}>≈ £ 2.76</p>
+            <p>Accumulated Diamonds: 💎 1,019</p>
+          </div>
+
+          <button style={styles.primaryBtn}>Exchange for Coins</button>
+          <button onClick={handleWithdrawClick} style={styles.secondaryBtn}>Withdraw</button>
+          
+          <div style={{ marginTop: '20px', fontSize: '14px', color: '#666' }}>
+            Daily withdrawal limit (Remain/Total) $100 / $100
+          </div>
+        </div>
+      ) : (
+        /* Withdrawal to Friend View */
+        <div className="withdraw-flow">
+          <h3>Withdraw to Friend</h3>
+          <div style={{ marginBottom: '15px' }}>
+            <label style={{ display: 'block', marginBottom: '5px' }}>Friend's Username</label>
+            <input 
+              type="text" 
+              placeholder="@username" 
+              value={friendUsername}
+              onChange={(e) => setFriendUsername(e.target.value)}
+              style={styles.input}
+            />
+          </div>
+          <button onClick={executeTransfer} style={styles.primaryBtn}>Confirm Transfer</button>
+          <button onClick={() => setIsWithdrawing(false)} style={styles.backBtn}>Cancel</button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const styles = {
+  primaryBtn: {
+    width: '100%',
+    padding: '15px',
+    backgroundColor: '#ff2d55',
+    color: 'white',
+    border: 'none',
+    borderRadius: '8px',
+    fontSize: '16px',
+    fontWeight: 'bold',
+    marginBottom: '10px',
+    cursor: 'pointer'
+  },
+  secondaryBtn: {
+    width: '100%',
+    padding: '15px',
+    backgroundColor: '#f1f1f1',
+    color: 'black',
+    border: 'none',
+    borderRadius: '8px',
+    fontSize: '16px',
+    fontWeight: 'bold',
+    cursor: 'pointer'
+  },
+  input: {
+    width: '100%',
+    padding: '12px',
+    borderRadius: '8px',
+    border: '1px solid #ddd',
+    boxSizing: 'border-box'
+  },
+  backBtn: {
+    width: '100%',
+    background: 'none',
+    border: 'none',
+    marginTop: '10px',
+    color: '#888',
+    cursor: 'pointer'
+  }
+};
+
+export default LiveRewards;
